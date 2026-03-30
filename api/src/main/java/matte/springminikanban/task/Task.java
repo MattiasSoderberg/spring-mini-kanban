@@ -1,14 +1,15 @@
 package matte.springminikanban.task;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.ColumnDefault;
+
+import java.util.UUID;
 
 @Entity
 public class Task {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     private String title;
 
@@ -21,7 +22,7 @@ public class Task {
         status = Status.TODO;
     }
 
-    public long getId() {
+    public UUID getId() {
         return id;
     }
 
