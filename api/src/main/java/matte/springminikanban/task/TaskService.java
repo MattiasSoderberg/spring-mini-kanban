@@ -1,11 +1,12 @@
 package matte.springminikanban.task;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface TaskService {
-    List<TaskDto> find();
-    TaskDto findById(Long id);
-    TaskDto create(TaskDto taskDto);
-    void update(Long id, TaskDto taskDto);
-    void delete(Long id);
+    List<Task> find();
+    Task findById(UUID id);
+    Task create(Task task);
+    void update(UUID id, Status status);
+    void delete(UUID id);
 }

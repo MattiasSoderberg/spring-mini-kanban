@@ -1,12 +1,16 @@
 package matte.springminikanban.task;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class TaskServiceImpl implements TaskService{
+
+    private final static Logger logger = LoggerFactory.getLogger(TaskServiceImpl.class);
 
     private final TaskRepository repository;
 
@@ -15,50 +19,33 @@ public class TaskServiceImpl implements TaskService{
     }
 
     @Override
-    public List<TaskDto> find() {
-        return repository.findAll().stream()
-                .map(this::toDto)
-                .toList();
+    public List<Task> find() {
+        return repository.findAll();
     }
 
     @Override
-    public TaskDto findById(Long id) {
-        Optional<Task> task = repository.findById(id);
-
-        return task.map(value -> toDto((Task) value)).orElse(null);
-
+    public Task findById(UUID id) {
+        return repository.findById(id).orElse(null);
     }
 
     @Override
-    public TaskDto create(TaskDto taskDto) {
-        Task task = toEntity(taskDto);
+    public Task create(Task task) {
 
-        return toDto(repository.save(task));
+        return repository.save(task);
     }
 
     @Override
-    public void update(Long id, TaskDto taskDto) {
+    public void update(UUID id, Status status) {
+        Task existing = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Task not found"));
+
+        logger.trace(String.valueOf(existing));
+        existing.setStatus(status);
+        repository.save(existing);
     }
 
     @Override
-    public void delete(Long id) {
+    public void delete(UUID id) {
         repository.deleteById(id);
-    }
-
-    private TaskDto toDto(Task task) {
-        return new TaskDto(task.getId(), task.getTitle(), task.getDescription(), task.getStatus());
-    }
-
-    private Task toEntity(TaskDto dto) {
-        Task task = new Task();
-
-        task.setTitle(dto.title());
-        task.setDescription(dto.description());
-
-        if (dto.status() != null) {
-            task.setStatus(dto.status());
-        }
-
-        return task;
     }
 }
