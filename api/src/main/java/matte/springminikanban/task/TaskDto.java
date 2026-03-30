@@ -1,4 +1,4 @@
 package matte.springminikanban.task;
 
-public record TaskDto(Long id, String title, String description, Status status) {
+public record TaskDto(String id, String title, String description, Status status) {
 }
