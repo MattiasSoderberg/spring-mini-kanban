@@ -1,12 +1,6 @@
-enum Status {
-  TODO,
-  ONGOING,
-  DONE,
-}
-
 interface Task {
-  id: number;
+  id: string;
   title: string;
   description: string;
-  status: Status;
+  status: "TODO" | "ONGOING" | "DONE";
 }
