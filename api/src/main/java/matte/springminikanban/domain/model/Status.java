@@ -1,4 +1,4 @@
-package matte.springminikanban.task;
+package matte.springminikanban.domain.model;
 
 public enum Status {
     TODO,

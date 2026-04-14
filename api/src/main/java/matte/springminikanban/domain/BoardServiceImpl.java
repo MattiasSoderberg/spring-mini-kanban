@@ -1,9 +1,10 @@
-package matte.springminikanban.board;
+package matte.springminikanban.domain;
 
+import matte.springminikanban.domain.model.Board;
+import matte.springminikanban.domain.model.Task;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.UUID;
 
 @Service
 public class BoardServiceImpl implements BoardService{
@@ -20,7 +21,7 @@ public class BoardServiceImpl implements BoardService{
     }
 
     @Override
-    public Board findById(UUID id) {
+    public Board findById(String id) {
         return repository.findById(id).orElse(null);
     }
 
@@ -30,12 +31,15 @@ public class BoardServiceImpl implements BoardService{
     }
 
     @Override
-    public void update(UUID id, Board board) {
-
+    public void update(String id, Board board) {
     }
 
     @Override
-    public void delete(UUID id) {
+    public void delete(String id) {
         repository.deleteById(id);
+    }
+
+    public void addTask(String id, Task task) {
+
     }
 }

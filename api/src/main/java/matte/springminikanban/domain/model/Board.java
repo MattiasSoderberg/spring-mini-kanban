@@ -1,28 +1,25 @@
-package matte.springminikanban.task;
+package matte.springminikanban.domain.model;
 
 import jakarta.persistence.*;
 
-import java.util.UUID;
+import java.util.List;
 
 @Entity
-public class Task {
+public class Board {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    private String id;
 
+    @Column(nullable = false)
     private String title;
 
     private String description;
 
-    @Enumerated(EnumType.STRING)
-    private Status status;
+    @OneToMany( mappedBy = "board", cascade = CascadeType.ALL)
+    private List<Task> tasks;
 
-    public Task() {
-        status = Status.TODO;
-    }
-
-    public UUID getId() {
+    public String getId() {
         return id;
     }
 
@@ -42,11 +39,7 @@ public class Task {
         this.description = description;
     }
 
-    public Status getStatus() {
-        return status;
-    }
-
-    public void setStatus(Status status) {
-        this.status = status;
+    public List<Task> getTasks() {
+        return tasks;
     }
 }
