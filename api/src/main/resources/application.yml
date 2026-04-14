@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5555/smk-db
+    username: postgres
+    password: postgres
+
+  jpa:
+    show-sql: true
+    defer-datasource-initialization: true
+    generate-ddl: true
+
+api:
+  base-path: /api
+  board-path: ${api.base-path}/boards
