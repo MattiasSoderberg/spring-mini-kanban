@@ -1,0 +1,11 @@
+services:
+  spring-mini-kanban-db:
+    container_name: spring-mini-kanban-db
+    image: postgres
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=smk-db
+    ports:
+      - "5555:5432"
+    restart: always
